@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <title>The Carbon Divide</title>
+    </head>
+    <body>
+        <h1>The Carbon Divide</h1>
+        <p>Comparing carbon emissions across countries, populations and time.</p>
+        <section id="introduction">
+            <h2>Understanding the Carbon Divide</h2>
+            <p>Carbon emissions vary significantly across countries. Comparing only total carbon dioxide emissions may overlook differences in population size. 
+                Examining total emissions, emissions per capita and historical trends can help us understand carbon emissions from different perspectives. 
+                This website allows users to explore the data interactively by selecting different years, regions, countries and emission metrics.
+            </p>
+        </section>
+
+        <section id="explorer">
+            <h2>Global Emissions Explorer</h2>
+
+            <label for="yearSelect">Year:</label>
+            <select id="yearSelect"></select>
+            <label for="metricSelect">Metric:</label>
+            <select id="metricSelect">
+                <option value="Emissions">Total CO₂ emissions</option>
+                <option value="PerCapita">CO₂ emissions per capita</option>
+            </select>
+            <label for="regionSelect">Region:</label>
+            <select id="regionSelect">
+                <option value="All">All regions</option>
+                <option value="East Asia & Pacific">East Asia & Pacific</option>
+                <option value="Europe & Central Asia">Europe & Central Asia</option>
+                <option value="Latin America & Caribbean">Latin America & Caribbean</option>
+                <option value="Middle East & North Africa">Middle East & North Africa</option>
+                <option value="North America">North America</option>
+                <option value="South Asia">South Asia</option>
+                <option value="Sub-Saharan Africa">Sub-Saharan Africa</option>
+            </select>
+
+            <canvas id="emissionsChart"></canvas>
+        </section>
+
+        <section id="trends">
+            <h2>Historical Emission Trends</h2>
+
+            <label for="countrySelect">Country:</label>
+            <select id="countrySelect"></select>
+
+            <label for="trendMetricSelect">Metric:</label>
+            <select id="trendMetricSelect">
+                <option value="Emissions">Total CO₂ emissions</option>
+                <option value="PerCapita">CO₂ emissions per capita</option>
+            </select>
+
+            <canvas id="trendChart"></canvas>
+        </section>
+
+        <section id="sources">
+            <h2>Data Sources</h2>
+            <p>All datasets used in this project are sourced from the World Bank's World Development Indicators (WDI).</p>
+            <ul>
+                <li>
+                    <a href="https://data.worldbank.org/indicator/EN.GHG.CO2.MT.CE.AR5" target="_blank">
+                        Carbon dioxide emissions
+                    </a>
+                </li>
+                <li>
+                    <a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank">
+                        Total population
+                    </a>
+                </li>
+                <li>Country and regional classifications (World Bank country metadata)</li>
+            </ul>
+            <p>Data coverage: 2000–2024.</p>
+            <h3>Data Processing</h3>
+            <p>CO₂ emissions per capita are calculated by dividing total CO₂ emissions in tonnes by the total population of each country for the corresponding year.</p>
+        </section>
+
+        <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
